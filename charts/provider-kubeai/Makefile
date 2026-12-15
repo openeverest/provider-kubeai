@@ -8,8 +8,9 @@ CHART_VERSION ?= $(VERSION)
 
 .PHONY: prepare-chart
 prepare-chart:
+	# appVersion, the provider release, comes from the released commit
+	# (`make bump`), which generate stamped into the Provider with it.
 	yq eval -i '.version = "$(CHART_VERSION)"' Chart.yaml
-	yq eval -i '.appVersion = "$(VERSION)"' Chart.yaml
 	yq eval -i '.image.repository = "$(IMAGE_PREFIX)/$(PROVIDER_IMAGE_NAME)"' values.yaml
 	yq eval -i '.image.tag = "$(VERSION)"' values.yaml
 	$(MAKE) deps

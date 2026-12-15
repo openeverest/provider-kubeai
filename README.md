@@ -286,6 +286,19 @@ and code generation are documented once for all providers in
 - **CI** — [.github/workflows/ci.yaml](.github/workflows/ci.yaml) runs lint, build, unit
   tests, generated-file verification, and Helm lint on every pull request.
 
+### Releasing
+
+The release version is committed before the release is cut, never rewritten by CI:
+
+1. `make bump VERSION=X.Y.Z` sets `version` and `appVersion` in `Chart.yaml` and regenerates,
+   which stamps the release on the generated `Provider`. Commit the result through a pull
+   request and merge it. A pre-release (`X.Y.Z-rc1`) needs its own bump commit too.
+2. Run the [release workflow](.github/workflows/release.yaml) on `main` with version `X.Y.Z`,
+   straight after the merge. It runs `go tool provider-sdk verify --release --version X.Y.Z`
+   before building any image, then builds the images, releases the chart and tags `vX.Y.Z`.
+   The check fails unless the commit carries that release and is built against a released
+   OpenEverest.
+
 ## Troubleshooting
 
 ```bash
