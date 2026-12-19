@@ -106,7 +106,7 @@ All settings live in `dev/.env` (see `dev/.env.example`). Common options:
 | Variable | Default | Description |
 | --- | --- | --- |
 | `INSTALL_OPENEVEREST` | `true` | Install the released OpenEverest core. |
-| `OPENEVEREST_VERSION` | `2.0.0-alpha.1` | Pin the core chart version (required while v2 is pre-release). |
+| `OPENEVEREST_VERSION` | `2.0.0-alpha.2` | Pin the core chart version (required while v2 is pre-release). |
 | `INSTALL_KUBEAI` | `true` | Install the KubeAI operator. |
 | `KUBEAI_VERSION` | _(latest)_ | Pin the KubeAI chart version. |
 | `KUBEAI_EXTRA_VALUES` | _(none)_ | Extra KubeAI values file, e.g. `deploy/kubeai/values-gpu.yaml`. |
@@ -115,10 +115,18 @@ All settings live in `dev/.env` (see `dev/.env.example`). Common options:
 | `DOCKER_REGISTRY_URL` | _(unset)_ | Push images here instead of the cluster's local registry. |
 
 > **Note:** While OpenEverest v2 is in pre-release, the Helm repository only
-> publishes pre-release tags (e.g. `2.0.0-alpha.1`). Helm's "latest" resolution
+> publishes pre-release tags (e.g. `2.0.0-alpha.2`). Helm's "latest" resolution
 > skips pre-releases, so `OPENEVEREST_VERSION` must be set explicitly until
-> v2.0.0 is generally available. It defaults to the version this provider is
-> built against.
+> v2.0.0 is generally available. It defaults to the release `go.mod` requires.
+> Keep it an exact version that moves with `go.mod`: a range such as `>=2.0.0-0`
+> picks `2.0.0-dev.4`, which SemVer ranks above `2.0.0-alpha.2`.
+>
+> While `go.mod` requires a commit of core `main` whose contract has changed since
+> the last release, the chart's stamp is a development value, such as
+> `2.0.0-alpha.2.next`, and no released core serves this provider: the chart
+> refuses to install on one, and the provider would stay unready there. Run the
+> core from that commit instead, as described in
+> [Developing the core and the provider together](#developing-the-core-and-the-provider-together).
 
 > **Namespace constraint:** KubeAI only serves `Model` resources from its own
 > namespace, and this provider creates the Model in the same namespace as the
@@ -145,7 +153,11 @@ When you need to test against a locally built core (not a release), run two
 Tilt instances against the same cluster:
 
 1. In the OpenEverest core repo, start the core dev environment (`make dev-up`).
-   It manages `everest-system` and the core CRDs.
+   It manages `everest-system` and the core CRDs. To run the core this provider
+   is built against, first check out what `go.mod` requires, as printed by
+   `go list -m github.com/openeverest/openeverest/v2`: the tag for a release
+   (such as `v2.0.0-alpha.2`), or, when `go.mod` pins a commit of core `main`,
+   the commit named by the last twelve characters of the pseudo-version.
 
 2. In this repo, start the provider Tilt instance on a different port with the
    core installation disabled:
