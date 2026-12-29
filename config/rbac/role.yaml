@@ -78,7 +78,7 @@ rules:
 - apiGroups:
   - core.openeverest.io
   resourceNames:
-  - provider-kubeai
+  - kubeai
   resources:
   - providers/status
   verbs:

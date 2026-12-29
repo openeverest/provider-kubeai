@@ -1,7 +1,7 @@
 # Provider identity and compoent definitions
 # Only edit this file to add or remove components
 # Always run `make generate` after updating the file
-name: provider-kubeai
+name: kubeai
 
 # Instance-wide parameters (Instance.spec.parameters), a Go type in
 # definition/types.go.

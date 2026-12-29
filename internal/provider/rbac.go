@@ -17,7 +17,7 @@ package provider
 // records the version it was built for on its Provider's status. Keep
 // resourceNames in sync with common.ProviderName.
 // +kubebuilder:rbac:groups=apiextensions.k8s.io,resources=customresourcedefinitions,resourceNames=providers.core.openeverest.io,verbs=get
-// +kubebuilder:rbac:groups=core.openeverest.io,resources=providers/status,resourceNames=provider-kubeai,verbs=patch
+// +kubebuilder:rbac:groups=core.openeverest.io,resources=providers/status,resourceNames=kubeai,verbs=patch
 
 // KubeAI Model CRs (created and owned by Sync):
 // +kubebuilder:rbac:groups=kubeai.org,resources=models,verbs=get;list;watch;create;update;patch;delete

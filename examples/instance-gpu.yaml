@@ -15,7 +15,7 @@ metadata:
   namespace: default
 spec:
   providerRef:
-    name: provider-kubeai
+    name: kubeai
   version: vllm-0.11.2
   topology:
     type: autoscaled
