@@ -99,7 +99,7 @@ affinity: {}
 
 provider:
   # -- The name to register for the Provider custom resource
-  name: provider-kubeai
+  name: kubeai
 
 openeverest:
   # -- Annotations to add to the objects of this chart that OpenEverest

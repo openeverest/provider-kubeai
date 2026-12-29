@@ -4,7 +4,7 @@ metadata:
   name: llama
 spec:
   providerRef:
-    name: provider-kubeai
+    name: kubeai
   topology:
     type: autoscaled
     parameters:

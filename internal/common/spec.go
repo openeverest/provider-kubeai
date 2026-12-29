@@ -3,7 +3,7 @@ package common
 
 const (
 	// ProviderName is the canonical name of this provider.
-	ProviderName = "provider-kubeai"
+	ProviderName = "kubeai"
 
 	// ComponentServer is the logical component name for the inference server.
 	ComponentServer = "server"

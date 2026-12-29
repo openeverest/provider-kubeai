@@ -38,7 +38,7 @@ flowchart LR
     P -->|status, endpoints| I
 ```
 
-The provider watches `Instance` resources whose `spec.providerRef.name` is `provider-kubeai`,
+The provider watches `Instance` resources whose `spec.providerRef.name` is `kubeai`,
 and reports workload health back onto `Instance.status`. It never manages pods directly — all
 lifecycle work is delegated to KubeAI.
 
@@ -130,7 +130,7 @@ Uninstalling the chart does **not** delete running `Instance` resources.
 Verify that the provider registered itself:
 
 ```bash
-kubectl get providers.core.openeverest.io provider-kubeai
+kubectl get providers.core.openeverest.io kubeai
 ```
 
 Create an instance:
@@ -142,7 +142,7 @@ metadata:
   name: qwen2-05b-cpu
 spec:
   providerRef:
-    name: provider-kubeai
+    name: kubeai
   topology:
     type: autoscaled
     parameters:
@@ -209,7 +209,7 @@ Source of truth: [definition/versions.yaml](definition/versions.yaml).
 - **Chart values:** [charts/provider-kubeai/values.yaml](charts/provider-kubeai/values.yaml)
 - **Instance parameters:** per-component and per-topology `parameters` schemas, defined under
   [definition/](definition/) and published on the `Provider` resource
-  (`kubectl get provider provider-kubeai -o yaml`). The provider checks every Instance
+  (`kubectl get provider kubeai -o yaml`). The provider checks every Instance
   against them, and the UI checks the form against them as you type.
 
 The technology-specific knobs worth knowing about, all on the `server` component:
@@ -309,8 +309,8 @@ kubectl logs -n everest-system deploy/provider-kubeai -f
 |---|---|
 | `Instance` stuck in `Creating` | `kubectl describe instance <name>` conditions, then the provider logs |
 | No `Provider` resource in the cluster | Is the chart installed? Check the provider deployment logs |
-| `Instance` ignored entirely | `spec.providerRef.name` must be `provider-kubeai` |
-| New provider pod running but never `Ready` | It waits until the installed OpenEverest supports this build: the Warning Event in `kubectl describe providers.core.openeverest.io provider-kubeai` says why |
+| `Instance` ignored entirely | `spec.providerRef.name` must be `kubeai` |
+| New provider pod running but never `Ready` | It waits until the installed OpenEverest supports this build: the Warning Event in `kubectl describe providers.core.openeverest.io kubeai` says why |
 | `Model` created but no pods | KubeAI must run in the same namespace as the Instance; check the KubeAI controller logs |
 | Requests return 404 | Use `/openai/v1/...`, and make sure the `model` field matches the Instance name |
 | CPU model takes minutes to answer | Ollama cold starts are slow; pin `minReplicas: 1` to avoid scale-to-zero |
