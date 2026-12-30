@@ -44,11 +44,9 @@ lifecycle work is delegated to KubeAI.
 
 ## Compatibility
 
-This provider has **not been released yet** — the table describes `main`.
-
 | provider-kubeai | OpenEverest | KubeAI | Kubernetes |
 |---|---|---|---|
-| `main` | `>= 2.0.0` | latest release | `1.30` – `1.34` |
+| `0.1.x` | `2.0.0-rc.1` | latest release (API `v0.23.x`) | `1.32` – `1.34` |
 
 Each chart also names the OpenEverest it is built for, in the `openeverest.io/contract-version`
 annotation of its `Chart.yaml`, which `make generate` writes. A Helm install on an OpenEverest
