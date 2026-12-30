@@ -7,8 +7,8 @@ import (
 	"k8s.io/apimachinery/pkg/api/resource"
 	"k8s.io/apimachinery/pkg/runtime"
 
-	corev1alpha1 "github.com/openeverest/openeverest/v2/api/core/v1alpha1"
-	"github.com/openeverest/openeverest/v2/provider-runtime/controller/validationtest"
+	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	"github.com/openeverest/openeverest/provider-runtime/v2/controller/validationtest"
 
 	"github.com/openeverest/provider-kubeai/internal/common"
 )
@@ -22,8 +22,8 @@ const (
 )
 
 // server applies mutate to the server component of the Instance.
-func server(mutate func(*corev1alpha1.ComponentSpec)) func(*corev1alpha1.Instance) {
-	return func(in *corev1alpha1.Instance) {
+func server(mutate func(*oecorev1.ComponentSpec)) func(*oecorev1.Instance) {
+	return func(in *oecorev1.Instance) {
 		c := in.Spec.Components[common.ComponentServer]
 		mutate(&c)
 		in.Spec.Components[common.ComponentServer] = c
@@ -31,8 +31,8 @@ func server(mutate func(*corev1alpha1.ComponentSpec)) func(*corev1alpha1.Instanc
 }
 
 // serverParameters sets the server component's parameters to raw JSON.
-func serverParameters(raw string) func(*corev1alpha1.Instance) {
-	return server(func(c *corev1alpha1.ComponentSpec) { c.Parameters = &runtime.RawExtension{Raw: []byte(raw)} })
+func serverParameters(raw string) func(*oecorev1.Instance) {
+	return server(func(c *oecorev1.ComponentSpec) { c.Parameters = &runtime.RawExtension{Raw: []byte(raw)} })
 }
 
 // TestValidate runs the checks the runtime runs before every Sync: the
@@ -43,53 +43,53 @@ func TestValidate(t *testing.T) {
 
 	tests := []struct {
 		name   string
-		mutate func(*corev1alpha1.Instance)
+		mutate func(*oecorev1.Instance)
 		want   []string
 	}{
 		{name: "valid autoscaled"},
 		{
 			name:   "no topology type",
-			mutate: func(in *corev1alpha1.Instance) { in.Spec.Topology = nil },
+			mutate: func(in *oecorev1.Instance) { in.Spec.Topology = nil },
 		},
 		{
 			name: "ollama model on CPU",
-			mutate: server(func(c *corev1alpha1.ComponentSpec) {
+			mutate: server(func(c *oecorev1.ComponentSpec) {
 				c.Parameters = &runtime.RawExtension{Raw: []byte(`{"model":{"source":"ollama://qwen2:0.5b"}}`)}
 				c.Resources = nil
 			}),
 		},
 		{
 			name: "large model that fits with int4 on two GPUs",
-			mutate: func(in *corev1alpha1.Instance) {
+			mutate: func(in *oecorev1.Instance) {
 				serverParameters(`{"model":{"source":"hf://meta-llama/Llama-3.1-70B-Instruct","estimatedParamBillions":70,"quantization":"int4"}}`)(in)
-				server(func(c *corev1alpha1.ComponentSpec) { c.Resources.Limits[gpuResource] = resource.MustParse("2") })(in)
+				server(func(c *oecorev1.ComponentSpec) { c.Resources.Limits[gpuResource] = resource.MustParse("2") })(in)
 			},
 		},
 		{
 			name:   "unknown version",
-			mutate: func(in *corev1alpha1.Instance) { in.Spec.Version = "vllm-9.9" },
+			mutate: func(in *oecorev1.Instance) { in.Spec.Version = "vllm-9.9" },
 			want:   []string{"spec.version"},
 		},
 		{
 			name: "task KubeAI has no feature for",
-			mutate: func(in *corev1alpha1.Instance) {
+			mutate: func(in *oecorev1.Instance) {
 				in.Spec.Parameters = &runtime.RawExtension{Raw: []byte(`{"task":"ImageGeneration"}`)}
 			},
 			want: []string{"spec.parameters.task"},
 		},
 		{
 			name:   "server type other than vllm",
-			mutate: server(func(c *corev1alpha1.ComponentSpec) { c.Type = "sglang" }),
+			mutate: server(func(c *oecorev1.ComponentSpec) { c.Type = "sglang" }),
 			want:   []string{serverPath + ".type"},
 		},
 		{
 			name:   "missing server",
-			mutate: func(in *corev1alpha1.Instance) { delete(in.Spec.Components, common.ComponentServer) },
+			mutate: func(in *oecorev1.Instance) { delete(in.Spec.Components, common.ComponentServer) },
 			want:   []string{serverPath},
 		},
 		{
 			name: "missing server without a topology type",
-			mutate: func(in *corev1alpha1.Instance) {
+			mutate: func(in *oecorev1.Instance) {
 				in.Spec.Topology = nil
 				delete(in.Spec.Components, common.ComponentServer)
 			},
@@ -97,7 +97,7 @@ func TestValidate(t *testing.T) {
 		},
 		{
 			name:   "server without parameters",
-			mutate: server(func(c *corev1alpha1.ComponentSpec) { c.Parameters = nil }),
+			mutate: server(func(c *oecorev1.ComponentSpec) { c.Parameters = nil }),
 			want:   []string{serverPath + ".parameters"},
 		},
 		{
@@ -117,7 +117,7 @@ func TestValidate(t *testing.T) {
 		},
 		{
 			name: "maxReplicas below minReplicas",
-			mutate: func(in *corev1alpha1.Instance) {
+			mutate: func(in *oecorev1.Instance) {
 				in.Spec.Topology.Parameters = &runtime.RawExtension{Raw: []byte(`{"minReplicas":3,"maxReplicas":2}`)}
 			},
 			want: []string{"spec.topology.parameters.maxReplicas"},

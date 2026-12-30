@@ -106,7 +106,7 @@ All settings live in `dev/.env` (see `dev/.env.example`). Common options:
 | Variable | Default | Description |
 | --- | --- | --- |
 | `INSTALL_OPENEVEREST` | `true` | Install the released OpenEverest core. |
-| `OPENEVEREST_VERSION` | `2.0.0-alpha.2` | Pin the core chart version (required while v2 is pre-release). |
+| `OPENEVEREST_VERSION` | `2.0.0-rc.1` | Pin the core chart version (required while v2 is pre-release). |
 | `INSTALL_KUBEAI` | `true` | Install the KubeAI operator. |
 | `KUBEAI_VERSION` | _(latest)_ | Pin the KubeAI chart version. |
 | `KUBEAI_EXTRA_VALUES` | _(none)_ | Extra KubeAI values file, e.g. `deploy/kubeai/values-gpu.yaml`. |
@@ -155,7 +155,7 @@ Tilt instances against the same cluster:
 1. In the OpenEverest core repo, start the core dev environment (`make dev-up`).
    It manages `everest-system` and the core CRDs. To run the core this provider
    is built against, first check out what `go.mod` requires, as printed by
-   `go list -m github.com/openeverest/openeverest/v2`: the tag for a release
+   `go list -m github.com/openeverest/openeverest/api/v2`: the tag for a release
    (such as `v2.0.0-alpha.2`), or, when `go.mod` pins a commit of core `main`,
    the commit named by the last twelve characters of the pseudo-version.
 

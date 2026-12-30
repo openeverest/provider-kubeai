@@ -8,7 +8,7 @@
 #   4. For gated HF models: apply deploy/kubeai/hf-token-secret.yaml and set env below
 #
 # Docs: docs/gpu-runbook.md
-apiVersion: core.openeverest.io/v1alpha1
+apiVersion: core.openeverest.io/v1
 kind: Instance
 metadata:
   name: llama-3-8b
