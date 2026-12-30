@@ -67,12 +67,12 @@ Give Docker enough CPU/memory for the 0.5B Ollama pull and first inference.
 ## 2. Install OpenEverest CRDs
 
 ```sh
-OE_DIR="$(go list -m -f '{{.Dir}}' github.com/openeverest/openeverest/v2)"
-kubectl apply -f "$OE_DIR/config/crd/bases/"
+OE_DIR="$(go list -m -f '{{.Dir}}' github.com/openeverest/openeverest/api/v2)"
+kubectl apply --server-side -f "$OE_DIR/crds/"
 kubectl get crd | rg openeverest
 ```
 
-If this module version has no `config/crd/bases`, use the matching OpenEverest release or checkout instead.
+If this module version has no `crds` directory, use the matching OpenEverest release or checkout instead.
 
 ## 3. Install KubeAI in `default`
 

@@ -10,8 +10,8 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
 	kubeaiv1 "github.com/kubeai-project/kubeai/api/k8s/v1"
-	corev1alpha1 "github.com/openeverest/openeverest/v2/api/core/v1alpha1"
-	"github.com/openeverest/openeverest/v2/provider-runtime/controller"
+	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	"github.com/openeverest/openeverest/provider-runtime/v2/controller"
 
 	"github.com/openeverest/provider-kubeai/internal/common"
 )
@@ -19,7 +19,7 @@ import (
 func TestStatus(t *testing.T) {
 	t.Parallel()
 
-	in := &corev1alpha1.Instance{ObjectMeta: metav1.ObjectMeta{Name: "qwen", Namespace: "ai"}}
+	in := &oecorev1.Instance{ObjectMeta: metav1.ObjectMeta{Name: "qwen", Namespace: "ai"}}
 	model := func(minReplicas, all, ready int32, cache *kubeaiv1.ModelStatusCache) *kubeaiv1.Model {
 		return &kubeaiv1.Model{
 			ObjectMeta: metav1.ObjectMeta{Name: in.Name, Namespace: in.Namespace},

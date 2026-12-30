@@ -136,7 +136,7 @@ kubectl get providers.core.openeverest.io kubeai
 Create an instance:
 
 ```yaml
-apiVersion: core.openeverest.io/v1alpha1
+apiVersion: core.openeverest.io/v1
 kind: Instance
 metadata:
   name: qwen2-05b-cpu

@@ -48,11 +48,11 @@ install_openeverest = str2bool(os.getenv('INSTALL_OPENEVEREST', 'true'))
 # 2.0.0-alpha.2.next), no released core serves this provider: the chart
 # refuses to install on it, and the provider would stay unready. Run the core
 # from that commit instead, with INSTALL_OPENEVEREST=false (see dev/README.md).
-openeverest_version = os.getenv('OPENEVEREST_VERSION', '2.0.0-alpha.2')
+openeverest_version = os.getenv('OPENEVEREST_VERSION', '2.0.0-rc.1')
 
 # Helm repository that hosts the OpenEverest core chart.
 openeverest_helm_repo = os.getenv(
-    'OPENEVEREST_HELM_REPO', 'https://openeverest.github.io/helm-charts/')
+    'OPENEVEREST_HELM_REPO', 'https://openeverest.io/openeverest')
 
 # Whether to install the KubeAI operator. Set to false if KubeAI is already
 # installed in the cluster.
@@ -124,11 +124,7 @@ if install_openeverest:
         '--create-namespace',
         '--set', 'server.initialAdminPassword={0}'.format(ui_admin_password),
         '--set', 'telemetry=false',
-        '--set', 'upgrade.preflightChecks=false',
         # Keep the dev install lean: skip the monitoring stack.
-        '--set', 'kube-state-metrics.enabled=false',
-        '--set', 'monitoring.enabled=false',
-        '--set', 'createMonitoringResources=false',
     ]
     if openeverest_version:
         core_flags = core_flags + ['--version', openeverest_version]

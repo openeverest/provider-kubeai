@@ -1,6 +1,6 @@
 # Minimal Instance CR — CPU-only Ollama model for local KIND or k3d development.
 # No GPU required; pins one replica because CPU cold starts are slow.
-apiVersion: core.openeverest.io/v1alpha1
+apiVersion: core.openeverest.io/v1
 kind: Instance
 metadata:
   name: qwen2-05b-cpu

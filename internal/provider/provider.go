@@ -11,8 +11,8 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/log"
 
 	kubeaiv1 "github.com/kubeai-project/kubeai/api/k8s/v1"
-	corev1alpha1 "github.com/openeverest/openeverest/v2/api/core/v1alpha1"
-	"github.com/openeverest/openeverest/v2/provider-runtime/controller"
+	oecorev1 "github.com/openeverest/openeverest/api/v2/core/v1"
+	"github.com/openeverest/openeverest/provider-runtime/v2/controller"
 
 	"github.com/openeverest/provider-kubeai/definition"
 	"github.com/openeverest/provider-kubeai/definition/components"
@@ -88,8 +88,8 @@ func (p *Provider) Sync(c *controller.Context) error {
 		if model.Labels == nil {
 			model.Labels = map[string]string{}
 		}
-		model.Labels["app.kubernetes.io/managed-by"] = "everest"
-		model.Labels["app.kubernetes.io/instance"] = c.Name()
+		model.Labels["app.kubernetes.io/managed-by"] = "openeverest"
+		model.Labels[controller.InstanceLabel] = c.Name()
 
 		model.Spec.URL = desiredURL
 		model.Spec.Engine = desiredEngine
@@ -212,7 +212,7 @@ func featuresForTask(task string) []kubeaiv1.ModelFeature {
 // resourceProfile returns the KubeAI resource profile for the server.
 // An explicit parameters.resourceProfile wins; otherwise it is derived from
 // the GPU count in the component resources ("cpu:1" when no GPU is requested).
-func resourceProfile(cs components.VllmParameters, srv corev1alpha1.ComponentSpec) string {
+func resourceProfile(cs components.VllmParameters, srv oecorev1.ComponentSpec) string {
 	if cs.ResourceProfile != "" {
 		return cs.ResourceProfile
 	}
@@ -223,7 +223,7 @@ func resourceProfile(cs components.VllmParameters, srv corev1alpha1.ComponentSpe
 }
 
 // gpuQuantity returns the number of nvidia.com/gpu requested in limits.
-func gpuQuantity(srv corev1alpha1.ComponentSpec) int64 {
+func gpuQuantity(srv oecorev1.ComponentSpec) int64 {
 	if srv.Resources == nil {
 		return 0
 	}
